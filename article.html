@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6b2037"><meta name="description" content="Leia as notícias de Capitão de Campos.">
+  <title>Notícia | Capitão-de-Campense</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+ <link rel="stylesheet" href="./custom.css">
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="./index.html"><span class="brand-mark">CC</span><span class="brand-copy"><strong>Capitão-de-Campense</strong><small>Notícias de Capitão de Campos</small></span></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menu</span></button>
+  <nav class="main-nav" id="main-nav" aria-label="Navegação principal"><a href="./index.html">Início</a><a href="./index.html#noticias">Notícias</a><a href="./about.html">Sobre</a></nav>
+  <button class="theme-toggle button button-outline" id="theme-toggle" type="button">◐ Tema</button>
+</div></header>
+<main class="container page-main">
+  <a class="back-link" href="./index.html">← Voltar para as notícias</a>
+  <div class="article-layout">
+    <article class="article-main">
+      <header class="article-header"><span class="category-label" id="article-category">Notícia</span><h1 id="article-title">Carregando notícia...</h1><p class="article-meta" id="article-meta">Capitão-de-Campense · 2026</p><p class="article-subtitle" id="article-subtitle"></p></header>
+      <img class="article-cover" id="article-image" src="./img/pavimentacao.jpg" alt="Imagem relacionada à notícia">
+      <div class="article-actions">
+        <button class="button" id="share-whatsapp" type="button">Compartilhar no WhatsApp</button>
+        <button class="button button-outline" id="enable-notifications" type="button">Receber novas notícias</button>
+        <p id="notification-status" class="small-note" aria-live="polite"></p>
+      </div>
+      <div class="article-body" id="article-body"><p>O conteúdo da notícia será exibido aqui.</p></div>
+      <section class="comments-section">
+        <div class="section-heading"><div><span class="eyebrow">Participação</span><h2>Comentários</h2></div></div>
+        <form id="comment-form">
+          <label for="comment-name">Seu nome<input id="comment-name" type="text" maxlength="60" placeholder="Digite seu nome" required></label>
+          <label for="comment-text">Comentário<textarea id="comment-text" rows="3" maxlength="500" placeholder="Escreva seu comentário" required></textarea></label>
+          <button class="button" type="submit">Enviar comentário</button>
+          <button class="button button-outline" id="remove-comment" type="button">Remover último comentário</button>
+        </form>
+        <div class="comments-list" id="comments-list" aria-live="polite"><p class="empty-state">Seja o primeiro a comentar.</p></div>
+      </section>
+    </article>
+    <aside class="sidebar article-sidebar">
+      <section class="sidebar-card"><span class="eyebrow">Leia também</span><h3>Notícias em destaque</h3><div class="related-list" id="related-list"></div></section>
+      <section class="sidebar-card ad-card"><span class="eyebrow">Publicidade</span><h3>Comércio local</h3><p>Espaço reservado para divulgação de empresas e serviços de Capitão de Campos.</p></section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="container footer-bottom">© 2026 Capitão-de-Campense — Projeto acadêmico do Grupo H.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./js/notifications.js"></script><script src="./js/script.js"></script>
+</body></html>

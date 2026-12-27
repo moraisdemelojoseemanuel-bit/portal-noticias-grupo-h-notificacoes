@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6b2037">
+
+    <meta name="description" content="Conheça o Portal Capitão-de-Campense e sua equipe.">
+
+    <title>Sobre o Portal | Capitão-de-Campense</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+
+    <link rel="stylesheet" href="./custom.css">
+    <script src="./js/script.js" defer></script>
+
+    <style>
+        .about-page {
+            max-width: 1050px;
+            margin: 45px auto 65px;
+            padding: 0 20px;
+        }
+
+        .about-hero {
+            background: #6b2037;
+            color: white;
+            padding: 55px 35px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .about-hero h1,
+        .about-hero p {
+            color: white;
+        }
+
+        .about-hero h1 {
+            margin-bottom: 12px;
+        }
+
+        .about-section {
+            background: var(--surface, #ffffff);
+            border: 1px solid var(--line, #e5e5e5);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .about-section h2 {
+            color: #6b2037;
+            border-bottom: 2px solid #ead8de;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .team-card {
+            border: 1px solid var(--line, #e5e5e5);
+            border-radius: 10px;
+            padding: 25px 20px;
+            background: var(--paper, #fafafa);
+        }
+
+        .team-card h3 {
+            color: #6b2037;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .team-card p {
+            margin-bottom: 0;
+        }
+
+        .about-back {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .about-back a {
+            background: #6b2037;
+            border-color: #6b2037;
+            color: white;
+        }
+
+        .about-back a:hover {
+            background: #501729;
+            border-color: #501729;
+        }
+
+        @media (max-width: 700px) {
+            .about-page {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+
+            .about-hero {
+                padding: 35px 20px;
+            }
+
+            .about-section {
+                padding: 22px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        body.dark-theme .about-section {
+            background: var(--surface, #252525);
+            border-color: #444;
+        }
+
+        body.dark-theme .team-card {
+            background: var(--paper, #202020);
+            border-color: #444;
+        }
+
+        body.dark-theme .about-section h2,
+        body.dark-theme .team-card h3 {
+            color: #e9a6b8;
+        }
+
+/* CABEÇALHO EXCLUSIVO DA PÁGINA SOBRE */
+
+.about-header {
+    background: #6b2037;
+    width: 100%;
+    padding: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.about-header-inner {
+    max-width: 1150px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.about-logo {
+    color: #ffffff !important;
+    font-size: 2.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.about-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.about-nav a {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 1.45rem;
+    padding: 10px 12px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.about-nav a:hover,
+.about-nav a[aria-current="page"] {
+    background: rgba(255,255,255,0.14);
+    border-radius: 6px;
+}
+
+.about-theme-button {
+    background: #ffffff !important;
+    color: #6b2037 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 6px;
+    padding: 0 15px;
+    height: 38px;
+    line-height: 36px;
+    margin: 0;
+    font-size: 1.35rem;
+    white-space: nowrap;
+}
+
+.about-theme-button:hover {
+    background: #f2e7eb !important;
+}
+
+.about-menu-button {
+    display: none;
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.6) !important;
+    border-radius: 6px;
+    padding: 0 12px;
+    height: 40px;
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* CELULAR E TABLET */
+
+@media (max-width: 760px) {
+    .about-header-inner {
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .about-logo {
+        font-size: 1.8rem;
+    }
+
+    .about-menu-button {
+        display: block;
+        margin-left: auto;
+    }
+
+    .about-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 12px 0 5px;
+    }
+
+    .about-nav.open {
+        display: flex;
+    }
+
+    .about-nav a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+    }
+
+    .about-theme-button {
+        width: 100%;
+        margin-top: 5px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="about-header">
+    <div class="about-header-inner">
+
+        <a href="./index.html" class="about-logo">
+            Capitão-de-Campense
+        </a>
+
+        <button id="menu-toggle"
+                class="about-menu-button"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="main-nav" class="about-nav">
+            <a href="./index.html">Início</a>
+            <a href="./index.html#noticias">Notícias</a>
+            <a href="./about.html" aria-current="page">Sobre o portal</a>
+
+            <button id="theme-toggle"
+                    class="about-theme-button"
+                    type="button">
+                Alternar tema
+            </button>
+        </nav>
+
+    </div>
+</header>
+
+<main class="about-page">
+
+    <section class="about-hero">
+        <h1>Sobre o Portal</h1>
+
+        <p>
+            Conheça o Capitão-de-Campense, um espaço dedicado
+            às notícias e aos acontecimentos de Capitão de Campos.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Quem somos</h2>
+
+        <p>
+            O Capitão-de-Campense é um portal de notícias
+            desenvolvido com o objetivo de apresentar informações
+            sobre Capitão de Campos, no Piauí.
+        </p>
+
+        <p>
+            O portal reúne conteúdos relacionados à cidade,
+            cultura, esporte e educação, valorizando acontecimentos
+            e iniciativas de interesse da população.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Nossa missão</h2>
+
+        <p>
+            Informar, valorizar a identidade local e aproximar
+            os leitores dos acontecimentos do município por meio
+            de uma plataforma digital acessível, organizada
+            e responsiva.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Equipe de desenvolvimento</h2>
+
+        <p>
+            O projeto foi desenvolvido de forma colaborativa
+            pelos integrantes do Grupo H.
+        </p>
+
+        <div class="team-grid">
+
+            <article class="team-card">
+                <h3>José Emanuel</h3>
+                <p>
+                    Criador principal e responsável pela
+                    construção do esboço do portal.
+                </p>
+            </article>
+
+            <article class="team-card">
+                <h3>Taiwã Kelves</h3>
+                <p>
+                    Responsável pelo design CSS, imagens
+                    e títulos.
+                </p>
+            </article>
+
+            <article class="team-card">
+                <h3>Expedito Alves</h3>
+                <p>
+                    Responsável pelo acabamento, revisão
+                    e ajustes.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Tecnologias utilizadas</h2>
+
+        <p>
+            O desenvolvimento utiliza HTML, CSS, JavaScript
+            e o framework Milligram, além de recursos de
+            programação para organização das notícias.
+        </p>
+    </section>
+
+    <div class="about-back">
+        <a href="./index.html" class="button">
+            Voltar à página inicial
+        </a>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            © 2026 Capitão-de-Campense.
+            Projeto desenvolvido pelo Grupo H.
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

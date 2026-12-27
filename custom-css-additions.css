@@ -1,0 +1,87 @@
+
+/* Complementos da integração de notificações e painel administrativo */
+.notification-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0; padding: 2rem; }
+.notification-panel > div { flex: 1 1 28rem; }
+.notification-panel h2 { margin-bottom: .5rem; }
+.notification-panel p { margin-bottom: .5rem; }
+.small-note { font-size: 1.25rem; color: #777; }
+.article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1.5rem 0 2rem; }
+.article-actions p { flex-basis: 100%; }
+.admin-page { max-width: 850px; }
+.admin-page .publish-panel { padding: 2.5rem; margin: 2rem 0; }
+.admin-page h1 { margin-bottom: 1rem; }
+.admin-page label { display: block; }
+.admin-page textarea { min-height: 8rem; }
+.news-image { background-size: cover; background-position: center; display: block; min-height: 18rem; }
+@media (max-width: 700px) {
+  .notification-panel { align-items: stretch; }
+  .notification-panel button { width: 100%; }
+  .article-actions .button { width: 100%; text-align: center; }
+}
+/* Painel administrativo */
+.admin-page {
+  max-width: 850px;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.admin-page .publish-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 3rem;
+  box-shadow: var(--shadow);
+}
+
+.admin-page h1 {
+  color: var(--wine);
+  margin-bottom: 1.5rem;
+}
+
+.admin-page label {
+  display: block;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.admin-page input,
+.admin-page select,
+.admin-page textarea {
+  width: 100%;
+  margin-top: .6rem;
+}
+
+.admin-page textarea {
+  min-height: 10rem;
+}
+
+.admin-page button {
+  margin-top: 2rem;
+  background: var(--wine);
+  border-color: var(--wine);
+}
+
+.admin-page button:hover {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+}
+
+.admin-page button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#admin-status {
+  margin-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-page .publish-panel {
+    padding: 2rem;
+  }
+
+  .admin-page button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6b2037">
+  <meta name="description" content="Notícias de Capitão de Campos: cidade, cultura, esporte e educação.">
+  <title>Capitão-de-Campense | Notícias de Capitão de Campos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+ <link rel="stylesheet" href="./custom.css">
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="Página inicial do Capitão-de-Campense">
+      <span class="brand-mark">CC</span><span class="brand-copy"><strong>Capitão-de-Campense</strong><small>Notícias de Capitão de Campos</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menu</span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="./index.html" class="active">Início</a><a href="#noticias">Notícias</a>
+      <a href="#noticias" data-filter-link="Cidade">Cidade</a><a href="#noticias" data-filter-link="Cultura">Cultura</a>
+      <a href="#noticias" data-filter-link="Esporte">Esporte</a><a href="#noticias" data-filter-link="Educação">Educação</a>
+      <a href="./about.html">Sobre</a>
+    </nav>
+    <button class="theme-toggle button button-outline" id="theme-toggle" type="button">◐ Tema</button>
+  </div>
+</header>
+
+<main class="container page-main">
+  <section class="notification-panel sidebar-card" aria-labelledby="notification-title">
+    <div>
+      <span class="eyebrow">Fique informado</span>
+      <h2 id="notification-title">Receba novas notícias</h2>
+      <p>Ative as notificações para receber um aviso quando uma nova notícia for publicada.</p>
+      <p class="small-note">A inscrição é opcional e depende da permissão concedida no navegador.</p>
+    </div>
+    <button class="button" id="enable-notifications" type="button">Ativar notificações</button>
+    <button class="button button-outline" id="disable-notifications" type="button">Desativar</button>
+    <p id="notification-status" class="small-note" aria-live="polite"></p>
+  </section>
+
+  <section class="hero" aria-label="Notícias em destaque">
+    <div class="hero-image" id="hero-image" role="img" aria-label="Imagem de destaque de Capitão de Campos"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <span class="eyebrow" id="hero-category">Destaque</span>
+      <h1 id="hero-title">Capitão de Campos em destaque</h1>
+      <p id="hero-summary">Informação, cultura e acontecimentos que movimentam nossa cidade.</p>
+      <a class="button hero-button" id="hero-link" href="./article.html?id=1">Ler notícia</a>
+    </div>
+    <div class="hero-controls">
+      <button type="button" id="hero-prev" aria-label="Destaque anterior">‹</button>
+      <span id="hero-counter">1 / 4</span>
+      <button type="button" id="hero-next" aria-label="Próximo destaque">›</button>
+    </div>
+  </section>
+
+  <div class="content-layout">
+    <section class="main-column" id="noticias">
+      <div class="section-heading"><div><span class="eyebrow">Fique por dentro</span><h2>Últimas notícias</h2></div><span class="section-note">Informação local em primeiro lugar</span></div>
+      <div class="filter-bar" aria-label="Filtrar notícias por editoria">
+        <button class="filter-button active" type="button" data-filter="Todas">Todas</button>
+        <button class="filter-button" type="button" data-filter="Cidade">Cidade</button>
+        <button class="filter-button" type="button" data-filter="Cultura">Cultura</button>
+        <button class="filter-button" type="button" data-filter="Esporte">Esporte</button>
+        <button class="filter-button" type="button" data-filter="Educação">Educação</button>
+      </div>
+      <div class="news-grid" id="news-grid" aria-live="polite">
+        <p>Carregando notícias...</p>
+      </div>
+      <section class="publish-panel">
+        <div class="section-heading"><div><span class="eyebrow">Participação</span><h2>Envie uma sugestão</h2></div></div>
+        <p>Tem uma informação relevante sobre Capitão de Campos? Entre em contato com a equipe. As sugestões serão avaliadas antes de uma publicação oficial.</p>
+        <a class="button button-outline" href="./about.html#contato">Enviar sugestão</a>
+      </section>
+    </section>
+
+    <aside class="sidebar">
+      <section class="sidebar-card ad-card"><span class="eyebrow">Publicidade local</span><h3>Valorize o comércio de Capitão de Campos</h3><p>Este espaço é destinado à divulgação de empreendedores e serviços da nossa região.</p><span class="ad-tag">Espaço para anunciante</span></section>
+      <section class="sidebar-card">
+        <h3>Em pauta</h3>
+        <div class="tabs" role="tablist" aria-label="Listas de notícias">
+          <button class="tab-button active" type="button" data-tab="popular">Mais lidas</button>
+          <button class="tab-button" type="button" data-tab="recent">Recentes</button>
+        </div>
+        <ol class="sidebar-list" id="popular-list"></ol>
+        <ol class="sidebar-list hidden" id="recent-list"></ol>
+      </section>
+      <section class="sidebar-card weather-card"><span class="eyebrow">Informação</span><h3>Capitão de Campos</h3><p>Notícias da cidade, da comunidade e de quem faz parte dela.</p><a class="read-more" href="./about.html">Conheça o portal →</a></section>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><strong>Capitão-de-Campense</strong><p>Um portal acadêmico de notícias locais, desenvolvido para valorizar Capitão de Campos.</p></div>
+    <div><strong>Navegação</strong><a href="./index.html">Início</a><a href="./about.html">Sobre o portal</a><a href="./admin.html">Área administrativa</a></div>
+    <div><strong>Grupo H</strong><p>José Emanuel · Taiwã Kelves · Expedito Alves</p><p>Framework CSS: Milligram</p></div>
+  </div>
+  <div class="container footer-bottom">© 2026 Capitão-de-Campense — Projeto acadêmico.</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./js/notifications.js"></script>
+<script src="./js/script.js"></script>
+</body>
+</html>

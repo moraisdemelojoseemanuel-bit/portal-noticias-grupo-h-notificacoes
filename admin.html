@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6b2037">
+
+    <title>Administração | Capitão-de-Campense</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+    <link rel="stylesheet" href="./custom.css">
+    <link rel="stylesheet" href="./css/custom-css-addition.css">
+
+    <style>
+        .admin-page {
+            max-width: 950px;
+            margin: 40px auto 60px;
+        }
+
+        .publish-panel,
+        .suggestions-panel {
+            background: var(--surface, #fff);
+            border: 1px solid var(--line, #e5e5e5);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        .publish-panel h1,
+        .suggestions-panel h2 {
+            color: #6b2037;
+        }
+
+        .admin-suggestion {
+            border: 1px solid var(--line, #ddd);
+            border-left: 4px solid #6b2037;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 16px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-suggestion p {
+            margin-bottom: 8px;
+        }
+
+        .suggestion-date {
+            font-size: 1.25rem;
+            color: #777;
+        }
+
+        .suggestion-status {
+            font-weight: 600;
+        }
+
+        .admin-message {
+            margin-top: 12px;
+        }
+
+        body.dark-theme .publish-panel,
+        body.dark-theme .suggestions-panel,
+        body.dark-theme .admin-suggestion {
+            background: var(--surface, #252525);
+            border-color: #444;
+        }
+
+        body.dark-theme .publish-panel h1,
+        body.dark-theme .suggestions-panel h2 {
+            color: #e9a6b8;
+        }
+
+        @media (max-width: 600px) {
+            .publish-panel,
+            .suggestions-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="./index.html">
+            <span class="brand-mark">CC</span>
+            <span class="brand-copy">
+                <strong>Capitão-de-Campense</strong>
+                <small>Área administrativa</small>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="./index.html">Voltar ao portal</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container page-main admin-page">
+
+    <!-- PUBLICAÇÃO DE NOTÍCIAS -->
+
+    <section class="publish-panel">
+        <span class="eyebrow">Acesso restrito</span>
+
+        <h1>Publicar notícia</h1>
+
+        <p>
+            Somente o administrador autorizado pode publicar.
+            Ao salvar, a notícia ficará disponível no portal e o
+            sistema solicitará o envio de uma notificação aos
+            usuários inscritos.
+        </p>
+
+        <label for="admin-token">
+            Token administrativo
+            <input
+                id="admin-token"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite seu token administrativo"
+            >
+        </label>
+
+        <form id="admin-news-form">
+
+            <label for="admin-title">
+                Título
+                <input id="admin-title" maxlength="110" required>
+            </label>
+
+            <label for="admin-category">
+                Editoria
+                <select id="admin-category" required>
+                    <option value="">Selecione</option>
+                    <option>Cidade</option>
+                    <option>Cultura</option>
+                    <option>Esporte</option>
+                    <option>Educação</option>
+                </select>
+            </label>
+
+            <label for="admin-subtitle">
+                Subtítulo
+                <input id="admin-subtitle" maxlength="180" required>
+            </label>
+
+            <label for="admin-summary">
+                Resumo
+                <textarea id="admin-summary"
+                          rows="2"
+                          maxlength="240"
+                          required></textarea>
+            </label>
+
+            <label for="admin-image">
+                Caminho da imagem
+                <input id="admin-image"
+                       value="./img/capitao-de-campos.jpg"
+                       maxlength="240">
+            </label>
+
+            <label for="admin-content">
+                Texto da notícia
+                <textarea id="admin-content"
+                          rows="8"
+                          placeholder="Separe os parágrafos com uma linha em branco."
+                          required></textarea>
+            </label>
+
+            <button class="button" type="submit">
+                Publicar e notificar inscritos
+            </button>
+        </form>
+
+        <p id="admin-status"
+           class="small-note"
+           aria-live="polite"></p>
+    </section>
+
+    <!-- SUGESTÕES DOS VISITANTES -->
+
+    <section class="suggestions-panel">
+        <span class="eyebrow">Participação dos leitores</span>
+
+        <h2>Sugestões recebidas</h2>
+
+        <p>
+            Aqui ficam as mensagens enviadas pelos visitantes
+            através da página Sobre o Portal.
+        </p>
+
+        <button type="button"
+                class="button"
+                id="load-suggestions">
+            Carregar sugestões
+        </button>
+
+        <p id="suggestions-status"
+           class="admin-message"
+           role="status"
+           aria-live="polite"></p>
+
+        <div id="suggestions-list"></div>
+    </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Mantém o sistema existente de publicação -->
+<script src="./js/admin.js"></script>
+
+<!-- Consulta protegida das sugestões -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const loadButton = document.getElementById("load-suggestions");
+    const tokenInput = document.getElementById("admin-token");
+    const status = document.getElementById("suggestions-status");
+    const list = document.getElementById("suggestions-list");
+
+    loadButton.addEventListener("click", async () => {
+        const token = tokenInput.value.trim();
+
+        if (!token) {
+            status.textContent = "Informe o token administrativo primeiro.";
+            tokenInput.focus();
+            return;
+        }
+
+        loadButton.disabled = true;
+        status.textContent = "Carregando sugestões...";
+        list.replaceChildren();
+
+        try {
+            const response = await fetch("/api/admin-suggestions", {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                },
+                cache: "no-store"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Não foi possível consultar as sugestões."
+                );
+            }
+
+            const suggestions = result.suggestions || [];
+
+            if (suggestions.length === 0) {
+                status.textContent = "Nenhuma sugestão recebida até o momento.";
+                return;
+            }
+
+            status.textContent =
+                `${suggestions.length} sugestão(ões) encontrada(s).`;
+
+            suggestions.forEach((suggestion) => {
+                const card = document.createElement("article");
+                card.className = "admin-suggestion";
+
+                const name = document.createElement("h3");
+                name.textContent = suggestion.name;
+
+                const message = document.createElement("p");
+                message.textContent = suggestion.message;
+
+                const date = document.createElement("p");
+                date.className = "suggestion-date";
+
+                const parsedDate = new Date(suggestion.created_at);
+                date.textContent = Number.isNaN(parsedDate.getTime())
+                    ? "Data não disponível"
+                    : parsedDate.toLocaleString("pt-BR");
+
+                const state = document.createElement("p");
+                state.className = "suggestion-status";
+                state.textContent = "Status: " + suggestion.status;
+
+                card.append(name, message, date, state);
+                list.appendChild(card);
+            });
+
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            loadButton.disabled = false;
+        }
+    });
+});
+</script>
+
+</body>
+</html>

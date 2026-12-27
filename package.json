@@ -1,0 +1,17 @@
+{
+  "name": "capitao-de-campense",
+  "version": "1.0.0",
+  "description": "Servidor do Portal Notícias de Capitão de Campos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.13.1"
+  }
+}
